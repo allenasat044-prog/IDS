@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL Experiments Reference</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f4f8; color: #1a1a2e; }
+
+  header {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    color: white;
+    padding: 2rem;
+    text-align: center;
+  }
+  header h1 { font-size: 2rem; letter-spacing: 1px; }
+  header p { margin-top: 0.5rem; color: #a0aec0; font-size: 0.95rem; }
+
+  nav {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+    background: #16213e; padding: 1rem 2rem;
+  }
+  nav a {
+    color: #63b3ed; text-decoration: none; font-size: 0.85rem;
+    padding: 6px 14px; border: 1px solid #2d3748; border-radius: 20px;
+    transition: all 0.2s;
+  }
+  nav a:hover { background: #2d3748; color: #fff; }
+
+  main { max-width: 960px; margin: 2rem auto; padding: 0 1rem 4rem; }
+
+  .experiment {
+    background: white; border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    margin-bottom: 2.5rem; overflow: hidden;
+  }
+  .exp-header {
+    background: linear-gradient(90deg, #1a1a2e, #0f3460);
+    color: white; padding: 1rem 1.5rem;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .exp-badge {
+    background: #e94560; color: white; font-weight: 700;
+    font-size: 0.75rem; padding: 4px 10px; border-radius: 20px;
+    white-space: nowrap;
+  }
+  .exp-header h2 { font-size: 1.1rem; font-weight: 600; }
+  .exp-header span.sub { font-size: 0.85rem; color: #a0aec0; margin-left: 4px; }
+
+  .question-block { border-bottom: 1px solid #edf2f7; padding: 1.2rem 1.5rem; }
+  .question-block:last-child { border-bottom: none; }
+
+  .q-label {
+    display: inline-block; background: #ebf8ff; color: #2b6cb0;
+    font-size: 0.78rem; font-weight: 700; padding: 3px 10px;
+    border-radius: 12px; margin-bottom: 0.6rem; letter-spacing: 0.5px;
+  }
+  .q-text { font-size: 0.9rem; color: #4a5568; margin-bottom: 0.8rem; line-height: 1.5; }
+
+  pre {
+    background: #1a202c; color: #e2e8f0;
+    border-radius: 8px; padding: 1rem 1.2rem;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.85rem; line-height: 1.7;
+    overflow-x: auto; position: relative;
+  }
+  .kw { color: #63b3ed; font-weight: bold; }   /* SQL keywords - blue */
+  .fn { color: #f6ad55; }                        /* Functions - orange */
+  .str { color: #68d391; }                       /* Strings - green */
+  .num { color: #fc8181; }                       /* Numbers - red */
+  .cmt { color: #718096; font-style: italic; }   /* Comments - gray */
+  .attr { color: #e2e8f0; }                      /* Attributes - white */
+
+  .copy-btn {
+    position: absolute; top: 8px; right: 10px;
+    background: #2d3748; color: #a0aec0; border: none;
+    font-size: 0.72rem; padding: 4px 10px; border-radius: 6px;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .copy-btn:hover { background: #4a5568; color: white; }
+
+  .note {
+    margin-top: 0.7rem; font-size: 0.8rem; color: #718096;
+    background: #f7fafc; border-left: 3px solid #63b3ed;
+    padding: 0.5rem 0.8rem; border-radius: 0 6px 6px 0;
+  }
+
+  footer {
+    text-align: center; font-size: 0.8rem; color: #718096;
+    padding: 1rem; background: #1a1a2e; color: #4a5568;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>&#128196; SQL Experiments Reference Sheet</h1>
+  <p>DDL &bull; DML &bull; DQL &bull; Nested Queries &bull; Joins &bull; Views &nbsp;&mdash;&nbsp; Keywords in CAPS &bull; Attributes in lowercase</p>
+</header>
+
+<nav>
+  <a href="#exp1">Exp 1: DDL</a>
+  <a href="#exp2">Exp 2: DML &amp; DQL</a>
+  <a href="#exp3">Exp 3: Nested Queries</a>
+  <a href="#exp4">Exp 4: Joins</a>
+  <a href="#exp5">Exp 5: Views</a>
+</nav>
+
+<main>
+
+<!-- ═══════════════════════════════════════════════
+     EXPERIMENT 1 — DDL
+═══════════════════════════════════════════════ -->
+<section class="experiment" id="exp1">
+  <div class="exp-header">
+    <span class="exp-badge">EXP 1</span>
+    <h2>DDL — Data Definition &amp; Table Creation <span class="sub">(CREATE TABLE)</span></h2>
+  </div>
+
+  <div class="question-block">
+    <span class="q-label">Q1</span>
+    <p class="q-text">Create a table named <strong>products</strong> with fields: product_id, productname, productcategory, price, quantity.</p>
+    <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><span class="kw">CREATE TABLE</span> products (
+    product_id       <span class="kw">INT</span> <span class="kw">PRIMARY KEY</span> <span class="kw">AUTO_INCREMENT</span>,
+    productname      <span class="kw">VARCHAR</span>(<span class="num">100</span>) <span class="kw">NOT NULL</span>,
+    productcategory  <span class="kw">VARCHAR</span>(<span class="num">50</span>),
+    price            <span class="kw">DECIMAL</span>(<span class="num">10</span>, <span class="num">2</span>) <span class="kw">NOT NULL</span>,
+    quantity         <span class="kw">INT</span> <span class="kw">DEFAULT</span> <span class="num">0</span>
+);</pre>
+  </div>
+
+  <div class="question-block">
+    <span class="q-label">Q2</span>
+    <p class="q-text">Create a table named <strong>customers</strong> with fields: customer_id, firstname, lastname, email, phonenumber.</p>
+    <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><span class="kw">CREATE TABLE</span> customers (
+    customer_id  <span class="kw">INT</span> <span class="kw">PRIMARY KEY</span> <span class="kw">AUTO_INCREMENT</span>,
+    firstname    <span class="kw">VARCHAR</span>(<span class="num">50</span>) <span class="kw">NOT NULL</span>,
+    lastname     <span class="kw">VARCHAR</span>(<span class="num">50</span>) <span class="kw">NOT NULL</span>,
+    email        <span class="kw">VARCHAR</span>(<span class="num">100</span>) <span class="kw">UNIQUE</span>,
+    phonenumber  <span class="kw">VARCHAR</span>(<span class="num">15</span>)
+);</pre>
+  </div>
+
+  <div class="question-block">
+    <span class="q-label">Q3</span>
+    <p class="q-text">Create a table named <strong>orders</strong> with fields: order_id, orderdate, customer_id, amount, status.</p>
+    <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><span class="kw">CREATE TABLE</span> orders (
+    order_id     <span class="kw">INT</span> <span class="kw">PRIMARY KEY</span> <span class="kw">AUTO_INCREMENT</span>,
+    orderdate    <span class="kw">DATE</span> <span class="kw">NOT NULL</span>,
+    customer_id  <span class="kw">INT</span>,
+    amount       <span class="kw">DECIMAL</span>(<span class="num">10</span>, <span class="num">2</span>),
+    status       <span class="kw">VARCHAR</span>(<span class="num">20</span>) <span class="kw">DEFAULT</span> <span class="str">'pending'</span>,
+    <span class="kw">FOREIGN KEY</span> (customer_id) <span class="kw">REFERENCES</span> customers(customer_id)
+);</pre>
+    <div class="note">&#128161; orders.customer_id is a FOREIGN KEY referencing the customers table — links orders to customers.</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     EXPERIMENT 2 — DML & DQL
+═══════════════════════════════════════════════ -->
+<section class="experiment" id="exp2">
+  <div class="exp-header">
+    <span class="exp-badge">EXP 2</span>
+    <h2>DML &amp; DQL — Constraints, Insert / Select / Update / Delete <span class="sub">(INSERT, SELECT, UPDATE, DELETE)</span></h2>
+  </div>
+
+  <div class="question-block">
+    <span class="q-label">Q1</span>
+    <p class="q-text">Insert multiple records into <strong>products</strong> with constraints: UNIQUE productname, price &gt; 0.</p>
+    <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><span class="cmt">-- Add constraints first (if not added during CREATE TABLE)</span>
+<span class="kw">ALTER TABLE</span> products
+    <span class="kw">ADD CONSTRAINT</span> uq_productname <span class="kw">UNIQUE</span> (productname),
+    <span class="kw">ADD CONSTRAINT</span> chk_price <span class="kw">CHECK</span> (price &gt; <span class="num">0</span>);
+
+<span class="cmt">-- Insert multiple rows</span>
+<span class="kw">INSERT INTO</span> products (productname, productcategory, price, quantity)
+<span class="kw">VALUES</span>
+    (<span class="str">'notebook'</span>,   <span class="str">'stationery'</span>, <span class="num">50.00</span>,  <span class="num">100</span>),
+    (<span class="str">'pen set'</span>,    <span class="str">'stationery'</span>, <span class="num">120.00</span>, <span class="num">200</span>),
+    (<span class="str">'desk lamp'</span>,  <span class="str">'electronics'</span>,<span class="num">450.00</span>, <span class="num">50</span>),
+    (<span class="str">'stapler'</span>,    <span class="str">'stationery'</span>, <span class="num">80.00</span>,  <span class="num">75</span>),
+    (<span class="str">'printer ink'</span>,<span class="str">'electronics'</span>,<span class="num">350.00</span>, <span class="num">60</span>);</pre>
+  </div>
+
+  <div class="question-block">
+    <span class="q-label">Q2</span>
+    <p class="q-text">Retrieve all products whose price is between Rs 100 and Rs 500.</p>
+    <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><span class="kw">SELECT</span> *
+<span class="kw">FROM</span>   products
+<span class="kw">WHERE</span>  price <span class="kw">BETWEEN</span> <span class="num">100</span> <span class="kw">AND</span> <span class="num">500</span>;</pre>
+  </div>
+
+  <div class="question-block">
+    <span class="q-label">Q3</span>
+    <p class="q-text">Update the email address of a customer using customer_id.</p>
+    <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><span class="kw">UPDATE</span> customers
+<span class="kw">SET</span>    email = <span class="str">'newemail@example.com'</span>
+<span class="kw">WHERE</span>  customer_id = <span class="num">1</span>;</pre>
+  </div>
+
+  <div class="question-block">
+    <span class="q-label">Q4</span>
+    <p class="q-text">Delete customers who have NOT placed any orders in the last 2 years.</p>
+    <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><span class="kw">DELETE FROM</span> customers
+<span class="kw">WHERE</span> customer_id <span class="kw">NOT IN</span> (
+    <span class="kw">SELECT DISTINCT</span> customer_id
+    <span class="kw">FROM</span>   orders
+    <span class="kw">WHERE</span>  orderdate &gt;= <span class="fn">DATE_SUB</span>(<span class="fn">CURDATE</span>(), <span class="kw">INTERVAL</span> <span class="num">2</span> <span class="kw">YEAR</span>)
+);</pre>
+    <div class="note">&#128161; DATE_SUB(CURDATE(), INTERVAL 2 YEAR) dynamically calculates the date 2 years ago from today.</div>
+  </div>
+
+  <div class="question-block">
+    <span class="q-label">Q5</span>
+    <p class="q-text">Find and display denied (NULL / missing) attributes in the customers table.</p>
+    <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><span class="cmt">-- Show rows where email or phonenumber is NULL (denied/missing)</span>
+<span class="kw">SELECT</span> customer_id, firstname, lastname, email, phonenumber
+<span class="kw">FROM</span>   customers
+<span class="kw">WHERE</span>  email <span class="kw">IS NULL</span>
+   <span class="kw">OR</span>  phonenumber <span class="kw">IS NULL</span>;</pre>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     EXPERIMENT 3 — NESTED QUERIES
+═══════════════════════════════════════════════ -->
+<section class="experiment" id="exp3">
+  <div class="exp-header">
+    <span class="exp-badge">EXP 3</span>
+    <h2>Nested Queries — Subqueries <span class="sub">(SELECT inside SELECT)</span></h2>
+  </div>
+
+  <!-- Setup note -->
+  <div class="question-block">
+    <div class="note" style="margin-top:0">&#128196; Assumes an <strong>orderitems</strong> table exists: (orderitem_id, order_id, product_id, quantity). Create &amp; insert sample data below if needed.</div>
+    <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><span class="kw">CREATE TABLE</span> orderitems (
+    orderitem_id  <span class="kw">INT</span> <span class="kw">PRIMARY KEY</span> <span class="kw">AUTO_INCREMENT</span>,
+    order_id      <span class="kw">INT</span>,
+    product_id    <span class="kw">INT</span>,
+    quantity      <span class="kw">INT</span>,
+    <span class="kw">FOREIGN KEY</span> (order_id)   <span class="kw">REFERENCES</span> orders(order_id),
+    <span class="kw">FOREIGN KEY</span> (product_id) <span class="kw">REFERENCES</span> products(product_id)
+);</pre>
+  </div>
+
+  <div class="question-block">
+    <span class="q-label">Q1</span>
+    <p class="q-text">Who is purchasing most frequently? (Customer with the highest number of orders)</p>
+    <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><span class="kw">SELECT</span> customer_id, <span class="fn">COUNT</span>(order_id) <span class="kw">AS</span> total_orders
+<span class="kw">FROM</span>   orders
+<span class="kw">GROUP BY</span> customer_id
+<span class="kw">HAVING</span> <span class="fn">COUNT</span>(order_id) = (
+    <span class="kw">SELECT</span> <span class="fn">MAX</span>(order_count)
+    <span class="kw">FROM</span> (
+        <span class="kw">SELECT</span> <span class="fn">COUNT</span>(order_id) <span class="kw">AS</span> order_count
+        <span class="kw">FROM</span>   orders
+        <span class="kw">GROUP BY</span> customer_id
+    ) <span class="kw">AS</span> freq_table
+);</pre>
+  </div>
+
+  <div class="question-block">
+    <span class="q-label">Q2</span>
+    <p class="q-text">Who is purchasing the most quantity? (Customer with highest total quantity ordered)</p>
+    <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><span class="kw">SELECT</span> o.customer_id, <span class="fn">SUM</span>(oi.quantity) <span class="kw">AS</span> total_quantity
+<span class="kw">FROM</span>   orders o
+<span class="kw">JOIN</span>   orderitems oi <span class="kw">ON</span> o.order_id = oi.order_id
+<span class="kw">GROUP BY</span> o.customer_id
+<span class="kw">HAVING</span> <span class="fn">SUM</span>(oi.quantity) = (
+    <span class="kw">SELECT</span> <span class="fn">MAX</span>(total_qty)
+    <span class="kw">FROM</span> (
+        <span class="kw">SELECT</span> <span class="fn">SUM</span>(oi2.quantity) <span class="kw">AS</span> total_qty
+        <span class="kw">FROM</span>   orders o2
+        <span class="kw">JOIN</span>   orderitems oi2 <span class="kw">ON</span> o2.order_id = oi2.order_id
+        <span class="kw">GROUP BY</span> o2.customer_id
+    ) <span class="kw">AS</span> qty_table
+);</pre>
+  </div>
+
+  <div class="question-block">
+    <span class="q-label">Q3</span>
+    <p class="q-text">Which is the most highly demanded product? (Product ordered in maximum quantity)</p>
+    <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><span class="kw">SELECT</span> product_id, <span class="fn">SUM</span>(quantity) <span class="kw">AS</span> total_demanded
+<span class="kw">FROM</span>   orderitems
+<span class="kw">GROUP BY</span> product_id
+<span class="kw">HAVING</span> <span class="fn">SUM</span>(quantity) = (
+    <span class="kw">SELECT</span> <span class="fn">MAX</span>(demanded)
+    <span class="kw">FROM</span> (
+        <span class="kw">SELECT</span> <span class="fn">SUM</span>(quantity) <span class="kw">AS</span> demanded
+        <span class="kw">FROM</span>   orderitems
+        <span class="kw">GROUP BY</span> product_id
+    ) <span class="kw">AS</span> demand_table
+);</pre>
+  </div>
+
+  <div class="question-block">
+    <span class="q-label">Q4</span>
+    <p class="q-text">Display the list of products purchased in 2026.</p>
+    <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><span class="kw">SELECT DISTINCT</span> p.product_id, p.productname, p.productcategory, p.price
+<span class="kw">FROM</span>   products p
+<span class="kw">WHERE</span>  p.product_id <span class="kw">IN</span> (
+    <span class="kw">SELECT</span> oi.product_id
+    <span class="kw">FROM</span>   orderitems oi
+    <span class="kw">JOIN</span>   orders o <span class="kw">ON</span> oi.order_id = o.order_id
+    <span class="kw">WHERE</span>  <span class="fn">YEAR</span>(o.orderdate) = <span class="num">2026</span>
+);</pre>
+  </div>
+
+  <div class="question-block">
+    <span class="q-label">Q5</span>
+    <p class="q-text">Find people (customers) with more than 1 order.</p>
+    <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><span class="kw">SELECT</span> customer_id, <span class="fn">COUNT</span>(order_id) <span class="kw">AS</span> total_orders
+<span class="kw">FROM</span>   orders
+<span class="kw">WHERE</span>  customer_id <span class="kw">IN</span> (
+    <span class="kw">SELECT</span> customer_id
+    <span class="kw">FROM</span>   orders
+    <span class="kw">GROUP BY</span> customer_id
+    <span class="kw">HAVING</span> <span class="fn">COUNT</span>(order_id) &gt; <span class="num">1</span>
+)
+<span class="kw">GROUP BY</span> customer_id;</pre>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     EXPERIMENT 4 — JOINS
+═══════════════════════════════════════════════ -->
+<section class="experiment" id="exp4">
+  <div class="exp-header">
+    <span class="exp-badge">EXP 4</span>
+    <h2>Joins — INNER / LEFT / RIGHT <span class="sub">(JOIN ... ON)</span></h2>
+  </div>
+
+  <div class="question-block">
+    <span class="q-label">Q1</span>
+    <p class="q-text">List the items purchased by <strong>April</strong> in 2026.</p>
+    <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><span class="kw">SELECT</span> c.firstname, c.lastname,
+       p.productname, p.productcategory, p.price,
+       oi.quantity, o.orderdate
+<span class="kw">FROM</span>   customers c
+<span class="kw">JOIN</span>   orders     o  <span class="kw">ON</span> c.customer_id  = o.customer_id
+<span class="kw">JOIN</span>   orderitems oi <span class="kw">ON</span> o.order_id     = oi.order_id
+<span class="kw">JOIN</span>   products   p  <span class="kw">ON</span> oi.product_id  = p.product_id
+<span class="kw">WHERE</span>  c.firstname = <span class="str">'April'</span>
+  <span class="kw">AND</span>  <span class="fn">YEAR</span>(o.orderdate) = <span class="num">2026</span>;</pre>
+  </div>
+
+  <div class="question-block">
+    <span class="q-label">Q2</span>
+    <p class="q-text">List customer names who purchased a product named <strong>'paper'</strong>.</p>
+    <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><span class="kw">SELECT DISTINCT</span> c.firstname, c.lastname
+<span class="kw">FROM</span>   customers c
+<span class="kw">JOIN</span>   orders     o  <span class="kw">ON</span> c.customer_id  = o.customer_id
+<span class="kw">JOIN</span>   orderitems oi <span class="kw">ON</span> o.order_id     = oi.order_id
+<span class="kw">JOIN</span>   products   p  <span class="kw">ON</span> oi.product_id  = p.product_id
+<span class="kw">WHERE</span>  p.productname = <span class="str">'paper'</span>;</pre>
+  </div>
+
+  <div class="question-block">
+    <span class="q-label">Q3</span>
+    <p class="q-text">List product details which are <strong>NOT purchased</strong> by any customer.</p>
+    <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><span class="kw">SELECT</span> p.product_id, p.productname, p.productcategory, p.price, p.quantity
+<span class="kw">FROM</span>   products p
+<span class="kw">LEFT JOIN</span> orderitems oi <span class="kw">ON</span> p.product_id = oi.product_id
+<span class="kw">WHERE</span>  oi.product_id <span class="kw">IS NULL</span>;</pre>
+    <div class="note">&#128161; LEFT JOIN keeps all products; WHERE IS NULL filters to only those with no matching order item.</div>
+  </div>
+
+  <div class="question-block">
+    <span class="q-label">Q4</span>
+    <p class="q-text">List customer details who have <strong>NOT purchased</strong> any items in 2026.</p>
+    <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><span class="kw">SELECT</span> c.customer_id, c.firstname, c.lastname, c.email, c.phonenumber
+<span class="kw">FROM</span>   customers c
+<span class="kw">LEFT JOIN</span> orders o
+       <span class="kw">ON</span> c.customer_id = o.customer_id
+      <span class="kw">AND</span> <span class="fn">YEAR</span>(o.orderdate) = <span class="num">2026</span>
+<span class="kw">WHERE</span>  o.order_id <span class="kw">IS NULL</span>;</pre>
+    <div class="note">&#128161; The AND condition is in the JOIN clause — not WHERE — so customers with no 2026 orders still appear (with NULL order data), and WHERE IS NULL then selects them.</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     EXPERIMENT 5 — VIEWS
+═══════════════════════════════════════════════ -->
+<section class="experiment" id="exp5">
+  <div class="exp-header">
+    <span class="exp-badge">EXP 5</span>
+    <h2>Views — CREATE VIEW, Materialized View <span class="sub">(VIEW)</span></h2>
+  </div>
+
+  <div class="question-block">
+    <span class="q-label">Q1</span>
+    <p class="q-text">Create a view using CREATE VIEW.</p>
+    <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><span class="cmt">-- View: all orders with customer name and order details</span>
+<span class="kw">CREATE VIEW</span> vw_order_summary <span class="kw">AS</span>
+<span class="kw">SELECT</span> o.order_id,
+       c.firstname, c.lastname,
+       o.orderdate, o.amount, o.status
+<span class="kw">FROM</span>   orders    o
+<span class="kw">JOIN</span>   customers c <span class="kw">ON</span> o.customer_id = c.customer_id;</pre>
+  </div>
+
+  <div class="question-block">
+    <span class="q-label">Q2</span>
+    <p class="q-text">Create a view with a WHERE condition (filter pending orders).</p>
+    <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><span class="kw">CREATE VIEW</span> vw_pending_orders <span class="kw">AS</span>
+<span class="kw">SELECT</span> o.order_id, c.firstname, c.lastname,
+       o.orderdate, o.amount, o.status
+<span class="kw">FROM</span>   orders    o
+<span class="kw">JOIN</span>   customers c <span class="kw">ON</span> o.customer_id = c.customer_id
+<span class="kw">WHERE</span>  o.status = <span class="str">'pending'</span>;</pre>
+  </div>
+
+  <div class="question-block">
+    <span class="q-label">Q3</span>
+    <p class="q-text">Perform SELECT, INSERT, UPDATE on the view.</p>
+    <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button"><span class="cmt">-- SELECT from view</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> vw_order_summary;
+
+<span class="cmt">-- INSERT via base table (views over joins are not directly insertable)</span>
+<span class="kw">INSERT INTO</span> orders (orderdate, customer_id, amount, status)
+<span class="kw">VALUES</span> (<span class="str">'2026-04-07'</span>, <span class="num">2</span>, <span class="num">750.00</span>, <span class="str">'pending'</span>);
+
+<span class="cmt">-- UPDATE through simple single-table view</span>
+<span class="kw">CREATE VIEW</span> vw_orders_simple <span class="kw">AS</span>
+<span class="kw">SELECT</span> order_id, orderdate, amount, status
+<span class="kw">FROM</span>   orders;
+
+<span class="kw">UPDATE</span> vw_orders_simple
+<span class="kw">SET</span>    status = <span class="str">'shipped'</span>
+<span class="kw">WHERE</span>  order_id = <span class="num">1</span>;</pre>
+    <div class="note">&#128161; Views joining multiple tables are generally read-only for INSERT/UPDATE. Use a simple single-table view for DML operations.</div>
+  </div>
+
+  <div class="question-block">
+    <span class="q-label">Q4</span>
+    <p class="q-text">Create a Materialized View (MySQL simulation using a table + procedure).</p>
+    <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button"><span class="cmt">-- MySQL does not natively support materialized views.
+-- Simulate using a physical table that stores the view result.</span>
+
+<span class="kw">CREATE TABLE</span> mv_product_sales <span class="kw">AS</span>
+<span class="kw">SELECT</span> p.product_id, p.productname,
+       <span class="fn">SUM</span>(oi.quantity) <span class="kw">AS</span> total_sold,
+       <span class="fn">SUM</span>(oi.quantity * p.price) <span class="kw">AS</span> total_revenue
+<span class="kw">FROM</span>   products   p
+<span class="kw">JOIN</span>   orderitems oi <span class="kw">ON</span> p.product_id = oi.product_id
+<span class="kw">GROUP BY</span> p.product_id, p.productname;
+
+<span class="cmt">-- Refresh (re-populate) the materialized view</span>
+<span class="kw">TRUNCATE TABLE</span> mv_product_sales;
+
+<span class="kw">INSERT INTO</span> mv_product_sales
+<span class="kw">SELECT</span> p.product_id, p.productname,
+       <span class="fn">SUM</span>(oi.quantity),
+       <span class="fn">SUM</span>(oi.quantity * p.price)
+<span class="kw">FROM</span>   products   p
+<span class="kw">JOIN</span>   orderitems oi <span class="kw">ON</span> p.product_id = oi.product_id
+<span class="kw">GROUP BY</span> p.product_id, p.productname;
+
+<span class="cmt">-- For PostgreSQL (native materialized view syntax)</span>
+<span class="cmt">-- CREATE MATERIALIZED VIEW mv_product_sales AS</span>
+<span class="cmt">-- SELECT ... (same query above);</span>
+<span class="cmt">-- REFRESH MATERIALIZED VIEW mv_product_sales;</span></pre>
+    <div class="note">&#128161; MySQL does not support MATERIALIZED VIEW natively. Use CREATE TABLE AS SELECT + TRUNCATE + INSERT to simulate. PostgreSQL supports it natively.</div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>SQL Experiments Reference &mdash; All keywords in CAPS &bull; All attributes in lowercase</p>
+</footer>
+
+<script>
+function copyCode(btn) {
+  const pre = btn.parentElement;
+  const text = pre.innerText.replace('Copy', '').trim();
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = 'Copy', 1800);
+  });
+}
+</script>
+</body>
+</html>
